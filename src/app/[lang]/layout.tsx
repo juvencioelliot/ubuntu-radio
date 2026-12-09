@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
+import { Footer } from "@/components/layout/Footer";
+import { Header } from "@/components/layout/Header";
+import { Player } from "@/components/player/Player";
 import { LOCALES } from "@/lib/types";
 import { getDictionary, getLocale } from "@/lib/i18n";
 import "../globals.css";
@@ -19,13 +22,24 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * Root layout. OWNER: Claude (header, nav, persistent player go here).
+ * Root layout: header, page, footer and the persistent player.
+ * OWNER: Claude.
  */
 export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
-  const locale = await getLocale();
+  const [locale, dict] = await Promise.all([getLocale(), getDictionary()]);
   return (
     <html lang={locale} className={`${geistSans.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="flex min-h-full flex-col font-sans">
+        <Header />
+        <main id="main" className="flex flex-1 flex-col">
+          {children}
+        </main>
+        <Footer />
+        <Player
+          locale={locale}
+          labels={{ ...dict.player, stationName: dict.common.stationName, slogan: dict.common.slogan }}
+        />
+      </body>
     </html>
   );
 }

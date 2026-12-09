@@ -3,20 +3,45 @@
     "stationName": "Ubuntu Radio",
     "slogan": "The voice of Afro-descendants in New Brunswick",
     "motto": "Educate – Inform – Entertain",
-    "switchLanguage": "Français"
+    "switchLanguage": "Français",
+    "skipToContent": "Skip to content",
+    "followUs": "Follow us",
+    "rights": "All rights reserved.",
+    "demoNotice": "Demo prototype",
+    "notFoundTitle": "Page not found",
+    "notFoundBody": "This page doesn’t exist or isn’t ready yet. The radio keeps playing.",
+    "backHome": "Back to home"
   },
   "nav": {
     "home": "Home",
     "schedule": "Schedule",
     "shows": "Shows",
     "requests": "Dedications",
-    "donate": "Donate"
+    "donate": "Donate",
+    "menu": "Menu",
+    "closeMenu": "Close menu",
+    "mainNav": "Main navigation",
+    "languageLabel": "Change language"
   },
   "home": {
     "title": "Ubuntu Radio: under construction",
     "intro": "Demo prototype. The site is coming soon."
   },
-  "player": {},
+  "player": {
+    "play": "Listen live",
+    "pause": "Pause",
+    "mute": "Mute",
+    "unmute": "Unmute",
+    "volume": "Volume",
+    "live": "Live",
+    "replay": "Replay",
+    "prerecorded": "On air",
+    "autoDJ": "Non-stop music",
+    "upNext": "Up next:",
+    "loading": "Connecting…",
+    "unavailable": "Stream unavailable right now",
+    "region": "Radio player"
+  },
   "schedule": {},
   "shows": {},
   "requests": {},

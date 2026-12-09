@@ -33,6 +33,7 @@ Community web radio, *La voix des Afro-descendants du Nouveau-Brunswick*. Full p
 - `npm run dev`: local server at http://localhost:3000 (redirects to `/fr` or `/en`).
 - `npm run build`: must pass before any commit.
 - `npm run lint`: must pass before any commit.
+- `npm test`: unit tests (Vitest, `src/**/*.test.ts`).
 
 ## Structure
 ```
@@ -43,6 +44,8 @@ src/
   lib/types.ts       shared data contract (types)
   lib/config.ts      station settings: time zone, stream URL
   lib/i18n.ts        getLocale(), getDictionary(), t()
+  lib/schedule.ts    on-air logic in station time (getCurrentSlot, getNextSlot)
+  components/        layout/ (header, nav, footer), player/, and one folder per area
   data/shows.ts      show catalogue (demo data)
   data/schedule.ts   weekly schedule (demo data)
   dictionaries/      fr.json, en.json (UI strings)
@@ -56,9 +59,10 @@ public/audio/        demo audio (royalty-free only)
 3. **Time zone:** all schedule times are `America/Moncton` (`STATION_TIME_ZONE`). Never use the server's or browser's local time for schedule logic.
 4. **No copyrighted music.** Only royalty-free / CC0 audio until the SOCAN and Re:Sound licences exist.
 5. Server Components by default. Add `"use client"` only for interactivity (player, forms).
-6. Mobile first. The site must work well at 375px wide.
-7. Accessible: semantic HTML, labels on form fields, keyboard-usable player, sufficient contrast.
-8. Small, focused commits. Branch per task, named `claude/<task>` or `codex/<task>`. Never commit straight to `main`.
+6. **Pages render inside the layout's `<main>`**: don't add another `<main>`, header or footer in a page. Use the design tokens from `globals.css` (`bg-surface`, `text-muted`, `bg-primary`, `border-border`…), not raw colours. Schedule logic: use `src/lib/schedule.ts` (`getCurrentSlot`, `getNextSlot`).
+7. Mobile first. The site must work well at 375px wide.
+8. Accessible: semantic HTML, labels on form fields, keyboard-usable player, sufficient contrast.
+9. Small, focused commits. Branch per task, named `claude/<task>` or `codex/<task>`. Never commit straight to `main`.
 
 ## File ownership (to avoid conflicts)
 | Area | Owner | Files |
