@@ -125,7 +125,45 @@
     "hosts": "Hosts",
     "unconfirmed": "To be confirmed"
   },
-  "requests": {},
+  "requests": {
+    "title": "Song requests and dedications",
+    "intro": "Request a song for Demandez et Dédiez. You can dedicate it to someone and send up to three shout-outs on air.",
+    "form": {
+      "requiredFields": "Your name and the song title are required.",
+      "fields": {
+        "listenerName": "Your name",
+        "song": "Song title",
+        "artist": "Artist",
+        "dedicatedTo": "Dedicated to",
+        "message": "Message"
+      },
+      "shoutOuts": "Shout-outs",
+      "shoutOut": "Name {number}",
+      "publicNotice": "Requests are visible on the demo’s public host page and may be read on air.",
+      "submit": "Send request",
+      "sending": "Sending…",
+      "received": "We received your request. Thanks for listening to Ubuntu Radio!",
+      "sendAnother": "Send another request",
+      "invalid": "Enter your name and song title and check the length of your answers.",
+      "unavailable": "We couldn’t save your request. Please try again."
+    },
+    "host": {
+      "title": "Dedications host view",
+      "loading": "Loading requests…",
+      "empty": "No requests yet.",
+      "loadError": "We couldn’t load requests. Reload the page to try again.",
+      "listener": "Requested by",
+      "shoutOuts": "Shout-outs",
+      "status": {
+        "new": "New",
+        "played": "Played",
+        "rejected": "Rejected"
+      },
+      "markPlayed": "Mark as played",
+      "saving": "Saving…",
+      "saveError": "We couldn’t update this request. Please try again."
+    }
+  },
   "donate": {
     "title": "Support Ubuntu Radio",
     "intro": "Ubuntu Radio is a volunteer-run community radio. Every donation helps keep the voice of New Brunswick’s Afro-descendants on air.",
