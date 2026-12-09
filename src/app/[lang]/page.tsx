@@ -31,10 +31,7 @@ export default async function HomePage() {
             <p className="mt-3 text-lg font-semibold text-primary">{dict.common.motto}</p>
             <p className="mt-4 max-w-xl text-muted">{home.heroBody}</p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
-              <div className="flex items-center gap-3">
-                <PlayButton size="lg" playLabel={home.listenLive} pauseLabel={home.pause} />
-                <span className="font-semibold">{home.listenLive}</span>
-              </div>
+              <PlayButton size="lg" showLabel playLabel={home.listenLive} pauseLabel={home.pause} />
               <Link
                 href={`/${locale}/programme`}
                 className="rounded-full border border-border px-5 py-2.5 font-medium hover:bg-surface-2"

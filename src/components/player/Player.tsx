@@ -78,7 +78,8 @@ export function Player({ locale, labels }: { locale: Locale; labels: PlayerLabel
           </p>
         </div>
 
-        <div className="hidden items-center gap-2 sm:flex">
+        {/* Mute stays available on small screens; the slider needs more room. */}
+        <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={() => setMuted((m) => !m)}
@@ -106,7 +107,7 @@ export function Player({ locale, labels }: { locale: Locale; labels: PlayerLabel
               setMuted(false);
             }}
             aria-label={labels.volume}
-            className="w-24 accent-[var(--primary)]"
+            className="hidden w-24 accent-[var(--primary)] sm:block"
           />
         </div>
       </div>

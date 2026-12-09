@@ -40,9 +40,13 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
     }
   }, [volume, muted]);
 
+  // Each play attempt gets an id; only the latest one may update the status.
+  const attemptRef = useRef(0);
+
   const toggle = useCallback(async () => {
     const audio = audioRef.current;
     if (!audio) return;
+    const attempt = ++attemptRef.current;
     if (status === "playing" || status === "loading") {
       audio.pause();
       setStatus("idle");
@@ -53,7 +57,9 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
     audio.src = STREAM_URL;
     try {
       await audio.play();
-    } catch {
+    } catch (err) {
+      // Pausing while connecting rejects play() with AbortError: that's a cancel, not a failure.
+      if (attempt !== attemptRef.current || (err instanceof DOMException && err.name === "AbortError")) return;
       setStatus("error");
     }
   }, [status]);
@@ -66,6 +72,9 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
         onPlaying={() => setStatus("playing")}
         onWaiting={() => setStatus((s) => (s === "playing" ? "loading" : s))}
         onError={() => setStatus((s) => (s === "idle" ? s : "error"))}
+        // Paused or finished by the browser/OS (media keys, end of a demo file): resync.
+        onPause={() => setStatus((s) => (s === "playing" ? "idle" : s))}
+        onEnded={() => setStatus("idle")}
       />
       {children}
     </PlayerContext.Provider>
