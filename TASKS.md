@@ -20,8 +20,8 @@ Routes use the same French slugs in both languages: `/fr/programme` and `/en/pro
 - [x] **Schedule page** `/[lang]/programme`: weekly grid (Mon–Sun columns, hours as rows) from `src/data/schedule.ts`, highlights live/replay/pre-recorded. Stacked by day on mobile.
 - [x] **Shows index** `/[lang]/emissions`: cards for every show (title, tagline, format, time slots).
 - [x] **Show page** `/[lang]/emissions/[slug]`: description, slots, hosts (or "à confirmer"), link to request a song for Demandez et Dédiez. `notFound()` for unknown slugs. `generateStaticParams`.
-- [ ] **Requests form** `/[lang]/dedicaces`: name, song, artist, dedicated to, message, up to 3 shout-outs. Server Action with validation, then show a "received" message. **Storage: Upstash Redis** (decided 2026-12-09; in-memory doesn't work on Vercel serverless). Use `@upstash/redis` with `Redis.fromEnv()` behind a small interface in `src/lib/requests-store.ts` (`addRequest`, `listRequests`, `markPlayed`). Env vars come from the Vercel integration (`vercel env pull .env.local` for local dev). Never commit `.env*`.
-- [ ] **Host view** `/[lang]/dedicaces/animateur`: list of received requests, newest first, button to mark as played (Server Action). Not linked from the nav; no login for the demo (note it as a known limit).
+- [x] **Requests form** `/[lang]/dedicaces`: name, song, artist, dedicated to, message, and up to 3 shout-outs. A Server Action validates input, saves to Upstash Redis, and confirms receipt. All storage uses `src/lib/requests-store.ts` (`addRequest`, `listRequests`, `markPlayed`). Run `vercel env pull .env.local` for local credentials. The store accepts `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` or the Vercel integration's `KV_REST_API_URL` and `KV_REST_API_TOKEN`. Never commit `.env*`.
+- [x] **Host view** `/[lang]/dedicaces/animateur`: received requests, newest first, with a Server Action to mark them as played. The link is omitted from navigation. Anyone with the URL can view requests and mark them as played during the demo.
 - [ ] **Review** Claude's PRs.
 
 ## Before the demo (together)

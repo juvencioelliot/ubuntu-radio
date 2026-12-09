@@ -1,0 +1,96 @@
+import type { Metadata } from "next";
+import { io } from "next/cache";
+import { Suspense } from "react";
+import { MarkPlayedForm } from "@/components/requests/MarkPlayedForm";
+import { STATION_TIME_ZONE } from "@/lib/config";
+import { getDictionary, getLocale, type Dictionary } from "@/lib/i18n";
+import { listRequests } from "@/lib/requests-store";
+import type { Locale } from "@/lib/types";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { requests } = await getDictionary();
+  return { title: requests.host.title, robots: { index: false, follow: false } };
+}
+
+export default async function HostPage() {
+  const [{ requests }, locale] = await Promise.all([getDictionary(), getLocale()]);
+  const { host } = requests;
+
+  return (
+    <div className="mx-auto w-full max-w-3xl space-y-6 px-4 py-10 md:py-14">
+      <h1 className="text-3xl font-extrabold tracking-tight text-balance md:text-4xl">
+        {host.title}
+      </h1>
+      <Suspense fallback={<p role="status" className="text-muted">{host.loading}</p>}>
+        <RequestList labels={host} fields={requests.form.fields} locale={locale} />
+      </Suspense>
+    </div>
+  );
+}
+
+async function RequestList({
+  labels,
+  fields,
+  locale,
+}: {
+  labels: Dictionary["requests"]["host"];
+  fields: Dictionary["requests"]["form"]["fields"];
+  locale: Locale;
+}) {
+  await io();
+  const requests = await listRequests().catch(() => null);
+  if (!requests) return <p role="alert">{labels.loadError}</p>;
+  if (!requests.length) return <p className="text-muted">{labels.empty}</p>;
+
+  const date = new Intl.DateTimeFormat(`${locale}-CA`, {
+    dateStyle: "medium",
+    timeStyle: "short",
+    timeZone: STATION_TIME_ZONE,
+  });
+
+  return (
+    <ul className="space-y-4">
+      {requests.map((request) => (
+        <li key={request.id} className="space-y-4 rounded-2xl border border-border bg-surface p-5 wrap-anywhere">
+          <div className="flex flex-wrap justify-between gap-2">
+            <div className="min-w-0">
+              <h2 className="text-xl font-bold">{request.song}</h2>
+              {request.artist && <p className="text-muted">{request.artist}</p>}
+            </div>
+            <p className="self-start rounded-full bg-surface-2 px-3 py-1 text-sm font-semibold">
+              {labels.status[request.status]}
+            </p>
+          </div>
+          <time dateTime={request.createdAt} className="block text-sm text-muted">
+            {date.format(new Date(request.createdAt))}
+          </time>
+          <dl className="grid gap-3 sm:grid-cols-2">
+            <div>
+              <dt className="text-sm text-muted">{labels.listener}</dt>
+              <dd>{request.listenerName}</dd>
+            </div>
+            {request.dedicatedTo && (
+              <div>
+                <dt className="text-sm text-muted">{fields.dedicatedTo}</dt>
+                <dd>{request.dedicatedTo}</dd>
+              </div>
+            )}
+            {request.message && (
+              <div className="sm:col-span-2">
+                <dt className="text-sm text-muted">{fields.message}</dt>
+                <dd className="whitespace-pre-wrap">{request.message}</dd>
+              </div>
+            )}
+            {request.shoutOuts.length > 0 && (
+              <div className="sm:col-span-2">
+                <dt className="text-sm text-muted">{labels.shoutOuts}</dt>
+                <dd>{request.shoutOuts.join(", ")}</dd>
+              </div>
+            )}
+          </dl>
+          {request.status === "new" && <MarkPlayedForm id={request.id} labels={labels} />}
+        </li>
+      ))}
+    </ul>
+  );
+}

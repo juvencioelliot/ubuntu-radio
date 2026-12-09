@@ -125,7 +125,45 @@
     "hosts": "Animation",
     "unconfirmed": "À confirmer"
   },
-  "requests": {},
+  "requests": {
+    "title": "Demandes et dédicaces",
+    "intro": "Demandez une chanson pour l’émission Demandez et Dédiez. Vous pouvez la dédier à quelqu’un et saluer jusqu’à trois personnes à l’antenne.",
+    "form": {
+      "requiredFields": "Votre nom et le titre de la chanson sont obligatoires.",
+      "fields": {
+        "listenerName": "Votre nom",
+        "song": "Titre de la chanson",
+        "artist": "Artiste",
+        "dedicatedTo": "Dédiée à",
+        "message": "Message"
+      },
+      "shoutOuts": "Salutations à l’antenne",
+      "shoutOut": "Nom {number}",
+      "publicNotice": "Les demandes sont visibles sur la page publique d’animation de la démo et peuvent être lues à l’antenne.",
+      "submit": "Envoyer la demande",
+      "sending": "Envoi en cours…",
+      "received": "Nous avons reçu votre demande. Merci d’écouter Ubuntu Radio !",
+      "sendAnother": "Envoyer une autre demande",
+      "invalid": "Indiquez votre nom et le titre de la chanson, puis vérifiez la longueur de vos réponses.",
+      "unavailable": "Nous n’avons pas pu enregistrer votre demande. Veuillez réessayer."
+    },
+    "host": {
+      "title": "Dédicaces en régie",
+      "loading": "Chargement des demandes…",
+      "empty": "Aucune demande pour le moment.",
+      "loadError": "Nous n’avons pas pu charger les demandes. Actualisez la page pour réessayer.",
+      "listener": "Demandée par",
+      "shoutOuts": "Salutations à l’antenne",
+      "status": {
+        "new": "Nouvelle",
+        "played": "Diffusée",
+        "rejected": "Refusée"
+      },
+      "markPlayed": "Marquer comme diffusée",
+      "saving": "Enregistrement…",
+      "saveError": "Nous n’avons pas pu mettre à jour cette demande. Veuillez réessayer."
+    }
+  },
   "donate": {
     "title": "Soutenez Ubuntu Radio",
     "intro": "Ubuntu Radio est une radio communautaire portée par des bénévoles. Chaque don aide à garder la voix des Afro-descendants du Nouveau-Brunswick à l’antenne.",
