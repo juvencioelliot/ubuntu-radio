@@ -172,6 +172,8 @@
     "sponsorsLabel": "Our sponsors",
     "sponsorCtaTitle": "Your business here",
     "sponsorCtaBody": "Join the Ubuntu Radio community: become a sponsor.",
-    "sponsorCtaLink": "Learn more"
+    "sponsorCtaLink": "Learn more",
+    "otherAmountHint": "Minimum {min}",
+    "perMonth": "{amount} per month"
   }
 }

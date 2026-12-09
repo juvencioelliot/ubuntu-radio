@@ -172,6 +172,8 @@
     "sponsorsLabel": "Nos commanditaires",
     "sponsorCtaTitle": "Votre entreprise ici",
     "sponsorCtaBody": "Rejoignez la communauté d’Ubuntu Radio : devenez commanditaire.",
-    "sponsorCtaLink": "En savoir plus"
+    "sponsorCtaLink": "En savoir plus",
+    "otherAmountHint": "Minimum {min}",
+    "perMonth": "{amount} par mois"
   }
 }
