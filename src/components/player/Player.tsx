@@ -63,9 +63,13 @@ export function Player({ locale, labels }: { locale: Locale; labels: PlayerLabel
     }
   }, [volume, muted]);
 
+  // Each play attempt gets an id; only the latest one may update the status.
+  const attemptRef = useRef(0);
+
   const toggle = async () => {
     const audio = audioRef.current;
     if (!audio) return;
+    const attempt = ++attemptRef.current;
     if (status === "playing" || status === "loading") {
       audio.pause();
       setStatus("idle");
@@ -76,7 +80,9 @@ export function Player({ locale, labels }: { locale: Locale; labels: PlayerLabel
     audio.src = STREAM_URL;
     try {
       await audio.play();
-    } catch {
+    } catch (err) {
+      // Pausing while connecting rejects play() with AbortError: that's a cancel, not a failure.
+      if (attempt !== attemptRef.current || (err instanceof DOMException && err.name === "AbortError")) return;
       setStatus("error");
     }
   };
@@ -102,6 +108,9 @@ export function Player({ locale, labels }: { locale: Locale; labels: PlayerLabel
         onPlaying={() => setStatus("playing")}
         onWaiting={() => setStatus((s) => (s === "playing" ? "loading" : s))}
         onError={() => setStatus((s) => (s === "idle" ? s : "error"))}
+        // Paused or finished by the browser/OS (media keys, end of a demo file): resync.
+        onPause={() => setStatus((s) => (s === "playing" ? "idle" : s))}
+        onEnded={() => setStatus("idle")}
       />
       <div className="mx-auto flex h-full max-w-6xl items-center gap-3 px-4">
         <button
@@ -146,7 +155,8 @@ export function Player({ locale, labels }: { locale: Locale; labels: PlayerLabel
           </p>
         </div>
 
-        <div className="hidden items-center gap-2 sm:flex">
+        {/* Mute stays available on small screens; the slider needs more room. */}
+        <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={() => setMuted((m) => !m)}
@@ -174,7 +184,7 @@ export function Player({ locale, labels }: { locale: Locale; labels: PlayerLabel
               setMuted(false);
             }}
             aria-label={labels.volume}
-            className="w-24 accent-[var(--primary)]"
+            className="hidden w-24 accent-[var(--primary)] sm:block"
           />
         </div>
       </div>
