@@ -1,5 +1,8 @@
+"use client";
+
 import Link from "next/link";
 import type { CSSProperties } from "react";
+import { useOnAir } from "@/components/player/useOnAir";
 import { schedule } from "@/data/schedule";
 import { getShow } from "@/data/shows";
 import type { Dictionary } from "@/lib/i18n";
@@ -34,6 +37,7 @@ export function WeeklySchedule({
   labels: Dictionary["schedule"];
   locale: Locale;
 }) {
+  const current = useOnAir()?.current;
   return (
     <div
       className="grid gap-6 lg:grid-cols-[auto_repeat(7,minmax(0,1fr))] lg:gap-x-2 lg:gap-y-0"
@@ -73,12 +77,13 @@ export function WeeklySchedule({
                   className="grid gap-2 pb-2 empty:hidden lg:min-h-8 lg:border-t lg:border-border lg:pt-1 lg:pb-1 lg:empty:block"
                 >
                   {hour === firstHour && slots.length === 0 && (
-                    <p className="text-sm">{labels.noShows}</p>
+                    <p className="text-sm text-muted">{labels.noShows}</p>
                   )}
                   {startingSlots.map((slot) => (
                     <article
                       key={`${slot.start}-${slot.showSlug}`}
-                      className={`rounded-md px-3 py-2 lg:px-2 ${kindStyles[slot.kind]}`}
+                      aria-current={slot === current ? "time" : undefined}
+                      className={`aria-current:ring-2 aria-current:ring-primary rounded-md px-3 py-2 lg:px-2 ${kindStyles[slot.kind]}`}
                     >
                       <h3 className="text-sm font-semibold wrap-break-word">
                         <Link
@@ -98,6 +103,7 @@ export function WeeklySchedule({
                           <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-live" />
                         )}
                         {labels.kinds[slot.kind]}
+                        {slot === current && <strong>{labels.onAir}</strong>}
                       </p>
                     </article>
                   ))}
