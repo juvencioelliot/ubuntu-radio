@@ -101,7 +101,25 @@
     "unavailable": "Flux indisponible pour le moment",
     "region": "Lecteur radio"
   },
-  "schedule": {},
+  "schedule": {
+    "title": "Programme de la semaine",
+    "timeZone": "Toutes les heures sont à l’heure de l’Atlantique.",
+    "days": {
+      "mon": "Lundi",
+      "tue": "Mardi",
+      "wed": "Mercredi",
+      "thu": "Jeudi",
+      "fri": "Vendredi",
+      "sat": "Samedi",
+      "sun": "Dimanche"
+    },
+    "kinds": {
+      "live": "En direct",
+      "replay": "Rediffusion",
+      "prerecorded": "Préenregistré"
+    },
+    "noShows": "Aucune émission prévue."
+  },
   "shows": {},
   "requests": {},
   "donate": {}

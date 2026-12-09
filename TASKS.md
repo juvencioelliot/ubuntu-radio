@@ -17,7 +17,7 @@ Routes use the same French slugs in both languages: `/fr/programme` and `/en/pro
 - [ ] **Review** Codex's PRs.
 
 ## Codex
-- [ ] **Schedule page** `/[lang]/programme`: weekly grid (Mon–Sun columns, hours as rows) from `src/data/schedule.ts`, highlights live/replay/pre-recorded. Stacked by day on mobile.
+- [x] **Schedule page** `/[lang]/programme`: weekly grid (Mon–Sun columns, hours as rows) from `src/data/schedule.ts`, highlights live/replay/pre-recorded. Stacked by day on mobile.
 - [ ] **Shows index** `/[lang]/emissions`: cards for every show (title, tagline, format, time slots).
 - [ ] **Show page** `/[lang]/emissions/[slug]`: description, slots, hosts (or "à confirmer"), link to request a song for Demandez et Dédiez. `notFound()` for unknown slugs. `generateStaticParams`.
 - [ ] **Requests form** `/[lang]/dedicaces`: name, song, artist, dedicated to, message, up to 3 shout-outs. Server Action with validation; store in memory for the demo, then show a "received" message.
