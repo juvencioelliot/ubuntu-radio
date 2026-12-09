@@ -22,12 +22,13 @@ Read by **both Claude Code and Codex** (`CLAUDE.md` imports this file). Keep it 
 
 ## Project
 Community web radio, *La voix des Afro-descendants du Nouveau-Brunswick*. Full plan: `PLAN.md`.
-**Current goal: a demo prototype in 2 days.** Keep things simple: no CMS, no AzuraCast, no database yet.
+**Status:** the demo prototype is built and live. Next tasks: **After the demo** in `TASKS.md`. Keep things simple: no CMS or AzuraCast until their stage comes up.
 
 ## Stack
 - Next.js 16 (App Router, `cacheComponents` on), React 19, TypeScript, Tailwind CSS 4.
 - **Read the docs in `node_modules/next/dist/docs/` before using a Next.js API** (see block above).
-- Deployed to Vercel later. Node 22, npm.
+- Vercel: https://ubuntu-radio.vercel.app, deployed on every merge to `main`; each PR gets a preview link. Node 22, npm.
+- Upstash Redis for dedication requests, only through `src/lib/requests-store.ts`. Local credentials: `npx vercel env pull .env.local` (never commit `.env*`).
 
 ## Commands
 - `npm run dev`: local server at http://localhost:3000 (redirects to `/fr` or `/en`).
