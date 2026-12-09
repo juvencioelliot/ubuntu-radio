@@ -118,9 +118,13 @@
       "replay": "Rediffusion",
       "prerecorded": "Préenregistré"
     },
-    "noShows": "Aucune émission prévue."
+    "noShows": "Aucune émission prévue.",
+    "onAir": "En ce moment"
   },
-  "shows": {},
+  "shows": {
+    "hosts": "Animation",
+    "unconfirmed": "À confirmer"
+  },
   "requests": {},
   "donate": {
     "title": "Soutenez Ubuntu Radio",

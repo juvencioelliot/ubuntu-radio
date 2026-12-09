@@ -118,9 +118,13 @@
       "replay": "Replay",
       "prerecorded": "Pre-recorded"
     },
-    "noShows": "No shows scheduled."
+    "noShows": "No shows scheduled.",
+    "onAir": "On air now"
   },
-  "shows": {},
+  "shows": {
+    "hosts": "Hosts",
+    "unconfirmed": "To be confirmed"
+  },
   "requests": {},
   "donate": {
     "title": "Support Ubuntu Radio",
