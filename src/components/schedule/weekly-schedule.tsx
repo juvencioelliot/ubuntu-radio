@@ -83,7 +83,7 @@ export function WeeklySchedule({
                     <article
                       key={`${slot.start}-${slot.showSlug}`}
                       aria-current={slot === current ? "time" : undefined}
-                      className={`aria-current:ring-2 aria-current:ring-primary rounded-md px-3 py-2 lg:px-2 ${kindStyles[slot.kind]}`}
+                      className={`aria-[current=time]:ring-2 aria-[current=time]:ring-primary rounded-md px-3 py-2 lg:px-2 ${kindStyles[slot.kind]}`}
                     >
                       <h3 className="text-sm font-semibold wrap-break-word">
                         <Link

@@ -5,6 +5,9 @@ import { getShow, shows } from "@/data/shows";
 import { getDictionary, getLocale } from "@/lib/i18n";
 import { WEEKDAYS } from "@/lib/types";
 
+// Show details render as a complete prerendered page for each catalogue entry.
+export const instant = false;
+
 export function generateStaticParams() {
   return shows.map(({ slug }) => ({ slug }));
 }
