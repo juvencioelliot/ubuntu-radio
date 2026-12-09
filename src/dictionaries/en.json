@@ -101,7 +101,25 @@
     "unavailable": "Stream unavailable right now",
     "region": "Radio player"
   },
-  "schedule": {},
+  "schedule": {
+    "title": "Weekly schedule",
+    "timeZone": "All times are Atlantic time.",
+    "days": {
+      "mon": "Monday",
+      "tue": "Tuesday",
+      "wed": "Wednesday",
+      "thu": "Thursday",
+      "fri": "Friday",
+      "sat": "Saturday",
+      "sun": "Sunday"
+    },
+    "kinds": {
+      "live": "Live",
+      "replay": "Replay",
+      "prerecorded": "Pre-recorded"
+    },
+    "noShows": "No shows scheduled."
+  },
   "shows": {},
   "requests": {},
   "donate": {}
