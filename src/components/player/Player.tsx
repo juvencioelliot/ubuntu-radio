@@ -52,8 +52,11 @@ export function Player({ locale, labels }: { locale: Locale; labels: PlayerLabel
         <PlayButton playLabel={labels.play} pauseLabel={labels.pause} />
 
         <div className="min-w-0 flex-1" aria-live="polite">
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide">
-            {current ? (
+          <div className="flex items-center gap-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide">
+            {/* On error the message replaces the label, so it fits a 375px screen. */}
+            {status === "error" ? (
+              <span className="truncate normal-case text-live">{labels.unavailable}</span>
+            ) : current ? (
               <span className={current.kind === "live" ? "flex items-center gap-1.5 text-live" : "text-secondary"}>
                 {current.kind === "live" && <span className="size-2 animate-pulse rounded-full bg-live" />}
                 {kindLabel[current.kind]}
@@ -61,7 +64,6 @@ export function Player({ locale, labels }: { locale: Locale; labels: PlayerLabel
             ) : (
               <span className="text-secondary">{labels.stationName}</span>
             )}
-            {status === "error" && <span className="truncate normal-case text-live">· {labels.unavailable}</span>}
             {status === "loading" && <span className="normal-case text-muted">· {labels.loading}</span>}
           </div>
           {show ? (
