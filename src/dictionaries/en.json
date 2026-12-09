@@ -122,5 +122,56 @@
   },
   "shows": {},
   "requests": {},
-  "donate": {}
+  "donate": {
+    "title": "Support Ubuntu Radio",
+    "intro": "Ubuntu Radio is a volunteer-run community radio. Every donation helps keep the voice of New Brunswick’s Afro-descendants on air.",
+    "usesTitle": "What your donation does",
+    "uses": [
+      {
+        "amount": "$25",
+        "body": "One month of server time to broadcast 24/7."
+      },
+      {
+        "amount": "$50",
+        "body": "A recorded show with a guest from the community."
+      },
+      {
+        "amount": "$100",
+        "body": "Microphones and gear for our hosts."
+      }
+    ],
+    "formTitle": "Make a donation",
+    "frequencyLabel": "Frequency",
+    "once": "One time",
+    "monthly": "Monthly",
+    "amountLabel": "Amount",
+    "otherAmount": "Other amount",
+    "currency": "CAD",
+    "submit": "Give {amount}",
+    "submitNoAmount": "Choose an amount",
+    "demoTitle": "Thank you!",
+    "demoBody": "This is a prototype: online payment isn’t active yet. No money was taken.",
+    "reset": "Start over",
+    "taxNote": "Tax receipts will be available once the organization is registered.",
+    "otherWaysTitle": "Other ways to help",
+    "otherWays": [
+      {
+        "title": "Become a sponsor",
+        "body": "Associate your business with a show or our website."
+      },
+      {
+        "title": "Volunteer",
+        "body": "Hosting, tech, communications: there’s a place for you."
+      },
+      {
+        "title": "Share",
+        "body": "Tell people about Ubuntu Radio, in person and on social media."
+      }
+    ],
+    "contact": "Write to us: contact coming soon",
+    "sponsorsLabel": "Our sponsors",
+    "sponsorCtaTitle": "Your business here",
+    "sponsorCtaBody": "Join the Ubuntu Radio community: become a sponsor.",
+    "sponsorCtaLink": "Learn more"
+  }
 }

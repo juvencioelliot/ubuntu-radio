@@ -77,3 +77,13 @@ export interface NowPlaying {
   /** Track info when available (autoDJ). */
   track?: { title: string; artist: string; artUrl?: string };
 }
+
+/** A sponsor or advertiser shown in the sponsor banner. */
+export interface Sponsor {
+  name: string;
+  /** Short line under the name. */
+  tagline?: Localized;
+  url?: string;
+  /** Path under /public. */
+  logo?: string;
+}

@@ -4,6 +4,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { Player } from "@/components/player/Player";
 import { PlayerProvider } from "@/components/player/PlayerProvider";
+import { SponsorBanner } from "@/components/sponsors/SponsorBanner";
 import { LOCALES } from "@/lib/types";
 import { getDictionary, getLocale } from "@/lib/i18n";
 import "../globals.css";
@@ -36,6 +37,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
           <main id="main" className="flex flex-1 flex-col">
             {children}
           </main>
+          <SponsorBanner />
           <Footer />
           <Player
             locale={locale}
