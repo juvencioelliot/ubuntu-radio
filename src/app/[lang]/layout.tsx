@@ -3,6 +3,7 @@ import { Geist } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { Player } from "@/components/player/Player";
+import { PlayerProvider } from "@/components/player/PlayerProvider";
 import { LOCALES } from "@/lib/types";
 import { getDictionary, getLocale } from "@/lib/i18n";
 import "../globals.css";
@@ -30,15 +31,17 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   return (
     <html lang={locale} className={`${geistSans.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans">
-        <Header />
-        <main id="main" className="flex flex-1 flex-col">
-          {children}
-        </main>
-        <Footer />
-        <Player
-          locale={locale}
-          labels={{ ...dict.player, stationName: dict.common.stationName, slogan: dict.common.slogan }}
-        />
+        <PlayerProvider>
+          <Header />
+          <main id="main" className="flex flex-1 flex-col">
+            {children}
+          </main>
+          <Footer />
+          <Player
+            locale={locale}
+            labels={{ ...dict.player, stationName: dict.common.stationName, slogan: dict.common.slogan }}
+          />
+        </PlayerProvider>
       </body>
     </html>
   );

@@ -24,8 +24,67 @@
     "languageLabel": "Change language"
   },
   "home": {
-    "title": "Ubuntu Radio: under construction",
-    "intro": "Demo prototype. The site is coming soon."
+    "eyebrow": "Community radio · New Brunswick",
+    "heroBody": "Music, culture and conversations from New Brunswick’s Afro-descendant community, in French and English, 24 hours a day.",
+    "listenLive": "Listen live",
+    "pause": "Pause",
+    "seeSchedule": "See the schedule",
+    "onAirTitle": "Right now",
+    "autoDJTitle": "Non-stop music",
+    "autoDJBody": "Between shows, our music selection plays without interruption.",
+    "upNextTitle": "Coming up",
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "loading": "Loading the schedule…",
+    "weekdays": {
+      "mon": "Monday",
+      "tue": "Tuesday",
+      "wed": "Wednesday",
+      "thu": "Thursday",
+      "fri": "Friday",
+      "sat": "Saturday",
+      "sun": "Sunday"
+    },
+    "weekdaysShort": {
+      "mon": "Mon",
+      "tue": "Tue",
+      "wed": "Wed",
+      "thu": "Thu",
+      "fri": "Fri",
+      "sat": "Sat",
+      "sun": "Sun"
+    },
+    "formats": {
+      "interactive": "Interactive",
+      "hit-parade": "Hit parade",
+      "interviews": "Interviews",
+      "music": "Music",
+      "magazine": "Magazine",
+      "spiritual": "Spiritual"
+    },
+    "showsTitle": "Our shows",
+    "showsBody": "Shows to stay informed, learn and vibe together.",
+    "allShows": "All shows",
+    "pillars": [
+      {
+        "title": "Educate",
+        "body": "History, identity, science and knowledge: content to understand and grow."
+      },
+      {
+        "title": "Inform",
+        "body": "News and issues affecting the Black and immigrant community."
+      },
+      {
+        "title": "Entertain",
+        "body": "Afrobeat, retro classics, gospel and local talent, all day long."
+      }
+    ],
+    "requestsTitle": "Request & Dedicate",
+    "requestsBody": "A song for someone special? Send your request and shout-outs: we play them on air Monday to Saturday, 10 to 11 a.m.",
+    "requestsCta": "Send a dedication",
+    "donateTitle": "Support Ubuntu Radio",
+    "donateBody": "Ubuntu Radio is run by volunteers. Your donation helps keep the community’s voice on air.",
+    "donateCta": "Donate"
   },
   "player": {
     "play": "Listen live",

@@ -24,8 +24,67 @@
     "languageLabel": "Changer de langue"
   },
   "home": {
-    "title": "Ubuntu Radio : en construction",
-    "intro": "Prototype de démonstration. Le site arrive bientôt."
+    "eyebrow": "Radio communautaire · Nouveau-Brunswick",
+    "heroBody": "Musique, culture et conversations de la communauté afro-descendante du Nouveau-Brunswick, en français et en anglais, 24 heures sur 24.",
+    "listenLive": "Écouter en direct",
+    "pause": "Mettre en pause",
+    "seeSchedule": "Voir le programme",
+    "onAirTitle": "En ce moment",
+    "autoDJTitle": "Musique en continu",
+    "autoDJBody": "Entre les émissions, notre sélection musicale tourne sans interruption.",
+    "upNextTitle": "À suivre",
+    "today": "Aujourd’hui",
+    "tomorrow": "Demain",
+    "loading": "Chargement du programme…",
+    "weekdays": {
+      "mon": "lundi",
+      "tue": "mardi",
+      "wed": "mercredi",
+      "thu": "jeudi",
+      "fri": "vendredi",
+      "sat": "samedi",
+      "sun": "dimanche"
+    },
+    "weekdaysShort": {
+      "mon": "Lun",
+      "tue": "Mar",
+      "wed": "Mer",
+      "thu": "Jeu",
+      "fri": "Ven",
+      "sat": "Sam",
+      "sun": "Dim"
+    },
+    "formats": {
+      "interactive": "Interactive",
+      "hit-parade": "Hit-parade",
+      "interviews": "Entrevues",
+      "music": "Musicale",
+      "magazine": "Magazine",
+      "spiritual": "Spirituelle"
+    },
+    "showsTitle": "Nos émissions",
+    "showsBody": "Des rendez-vous pour s’informer, apprendre et vibrer ensemble.",
+    "allShows": "Toutes les émissions",
+    "pillars": [
+      {
+        "title": "Éduquer",
+        "body": "Histoire, identité, science et savoirs : des contenus pour comprendre et grandir."
+      },
+      {
+        "title": "Informer",
+        "body": "L’actualité et les enjeux qui touchent la communauté noire et immigrante."
+      },
+      {
+        "title": "Divertir",
+        "body": "Afrobeat, classiques rétro, gospel et talents locaux, toute la journée."
+      }
+    ],
+    "requestsTitle": "Demandez et Dédiez",
+    "requestsBody": "Une chanson pour quelqu’un de cher ? Envoyez votre demande et vos salutations : on les passe à l’antenne du lundi au samedi, de 10 h à 11 h.",
+    "requestsCta": "Envoyer une dédicace",
+    "donateTitle": "Soutenez Ubuntu Radio",
+    "donateBody": "Ubuntu Radio est portée par des bénévoles. Votre don aide à faire vivre la voix de la communauté.",
+    "donateCta": "Faire un don"
   },
   "player": {
     "play": "Écouter le direct",
