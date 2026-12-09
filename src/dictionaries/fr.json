@@ -1,0 +1,24 @@
+{
+  "common": {
+    "stationName": "Ubuntu Radio",
+    "slogan": "La voix des Afro-descendants du Nouveau-Brunswick",
+    "motto": "Éduquer – Informer – Divertir",
+    "switchLanguage": "English"
+  },
+  "nav": {
+    "home": "Accueil",
+    "schedule": "Programme",
+    "shows": "Émissions",
+    "requests": "Dédicaces",
+    "donate": "Faire un don"
+  },
+  "home": {
+    "title": "Ubuntu Radio : en construction",
+    "intro": "Prototype de démonstration. Le site arrive bientôt."
+  },
+  "player": {},
+  "schedule": {},
+  "shows": {},
+  "requests": {},
+  "donate": {}
+}

@@ -1,0 +1,79 @@
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
+
+# Ubuntu Radio: agent guide
+
+Read by **both Claude Code and Codex** (`CLAUDE.md` imports this file). Keep it short and current.
+
+## Project
+Community web radio, *La voix des Afro-descendants du Nouveau-Brunswick*. Full plan: `PLAN.md`.
+**Current goal: a demo prototype in 2 days.** Keep things simple: no CMS, no AzuraCast, no database yet.
+
+## Stack
+- Next.js 16 (App Router, `cacheComponents` on), React 19, TypeScript, Tailwind CSS 4.
+- **Read the docs in `node_modules/next/dist/docs/` before using a Next.js API** (see block above).
+- Deployed to Vercel later. Node 22, npm.
+
+## Commands
+- `npm run dev`: local server at http://localhost:3000 (redirects to `/fr` or `/en`).
+- `npm run build`: must pass before any commit.
+- `npm run lint`: must pass before any commit.
+
+## Structure
+```
+src/
+  app/[lang]/        all routes live under the locale (fr | en)
+    layout.tsx       root layout: header, nav, persistent player
+    page.tsx         home
+  lib/types.ts       shared data contract (types)
+  lib/config.ts      station settings: time zone, stream URL
+  lib/i18n.ts        getLocale(), getDictionary(), t()
+  data/shows.ts      show catalogue (demo data)
+  data/schedule.ts   weekly schedule (demo data)
+  dictionaries/      fr.json, en.json (UI strings)
+  proxy.ts           redirects / to /fr or /en
+public/audio/        demo audio (royalty-free only)
+```
+
+## Rules
+1. **Bilingual everything.** French is the default. No hard-coded UI text: add keys to **both** `fr.json` and `en.json`. Show content uses `Localized` fields.
+2. **Dictionaries are namespaced** (`common`, `nav`, `home`, `player`, `schedule`, `shows`, `requests`, `donate`). Only add keys inside the namespace of the area you own, to avoid merge conflicts.
+3. **Time zone:** all schedule times are `America/Moncton` (`STATION_TIME_ZONE`). Never use the server's or browser's local time for schedule logic.
+4. **No copyrighted music.** Only royalty-free / CC0 audio until the SOCAN and Re:Sound licences exist.
+5. Server Components by default. Add `"use client"` only for interactivity (player, forms).
+6. Mobile first. The site must work well at 375px wide.
+7. Accessible: semantic HTML, labels on form fields, keyboard-usable player, sufficient contrast.
+8. Small, focused commits. Branch per task, named `claude/<task>` or `codex/<task>`. Never commit straight to `main`.
+
+## File ownership (to avoid conflicts)
+| Area | Owner | Files |
+|---|---|---|
+| Data contract & config | Claude | `src/lib/types.ts`, `src/lib/config.ts`, `src/lib/i18n.ts`, `src/data/schedule.ts` |
+| Layout, design, player, home | Claude | `src/app/[lang]/layout.tsx`, `src/app/[lang]/page.tsx`, `src/components/layout/*`, `src/components/player/*`, `src/app/globals.css` |
+| Schedule & show pages | Codex | `src/app/[lang]/programme/*`, `src/app/[lang]/emissions/*`, `src/components/schedule/*`, `src/components/shows/*` |
+| Requests & dedications | see `TASKS.md` | `src/app/[lang]/dedicaces/*`, `src/components/requests/*` |
+| Show texts | Codex may edit text values | `src/data/shows.ts` (values only, not the structure) |
+
+Need a change to a file you don't own? Don't edit it: add a line under **Contract change requests** in `TASKS.md`.
+
+## Workflow
+1. Pick your next unchecked task in `TASKS.md` and mark it `[~]` (in progress).
+2. Work on your own branch, ideally in your own git worktree.
+3. Make sure `npm run build` and `npm run lint` pass.
+4. Mark the task `[x]`, commit and push the branch, then open a PR.
+5. The other agent reviews the PR before merge.
