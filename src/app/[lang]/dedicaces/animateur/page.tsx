@@ -57,7 +57,11 @@ async function RequestList({
               <h2 className="text-xl font-bold">{request.song}</h2>
               {request.artist && <p className="text-muted">{request.artist}</p>}
             </div>
-            <p className="self-start rounded-full bg-surface-2 px-3 py-1 text-sm font-semibold">
+            <p
+              id={`status-${request.id}`}
+              tabIndex={-1}
+              className="self-start rounded-full bg-surface-2 px-3 py-1 text-sm font-semibold"
+            >
               {labels.status[request.status]}
             </p>
           </div>
@@ -88,7 +92,12 @@ async function RequestList({
               </div>
             )}
           </dl>
-          {request.status === "new" && <MarkPlayedForm id={request.id} labels={labels} />}
+          <MarkPlayedForm
+            id={request.id}
+            status={request.status}
+            statusId={`status-${request.id}`}
+            labels={labels}
+          />
         </li>
       ))}
     </ul>
