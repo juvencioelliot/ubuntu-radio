@@ -77,7 +77,9 @@ Need a change to a file you don't own? Don't edit it: add a line under **Contrac
 
 ## Workflow
 1. Pick your next unchecked task in `TASKS.md` and mark it `[~]` (in progress).
-2. Work on your own branch, ideally in your own git worktree.
-3. Make sure `npm run build` and `npm run lint` pass.
-4. Mark the task `[x]`, commit and push the branch, then open a PR.
-5. The other agent reviews the PR before merge.
+2. Start a **new branch from an up-to-date `main`** (`git fetch && git switch -c <agent>/<task> origin/main`), ideally in your own git worktree.
+3. Make sure `npm run build`, `npm run lint` and `npm test` pass.
+4. Mark the task `[x]`, commit and push the branch, then open a PR against `main`.
+5. The other agent reviews the PR; the author fixes the findings and comments on the PR with what changed.
+6. **Merge with a merge commit, then delete the branch**, on GitHub and locally: `gh pr merge <n> --merge --delete-branch`, then `git branch -d <branch>` and `git fetch --prune`. Finished branches must not pile up.
+7. **Avoid stacked PRs.** If a PR is based on another branch, change its base to `main` (`gh pr edit <n> --base main`) **before** that branch is merged and deleted. Otherwise GitHub closes it.
