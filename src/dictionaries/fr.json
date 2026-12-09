@@ -122,5 +122,58 @@
   },
   "shows": {},
   "requests": {},
-  "donate": {}
+  "donate": {
+    "title": "Soutenez Ubuntu Radio",
+    "intro": "Ubuntu Radio est une radio communautaire portée par des bénévoles. Chaque don aide à garder la voix des Afro-descendants du Nouveau-Brunswick à l’antenne.",
+    "usesTitle": "À quoi sert votre don",
+    "uses": [
+      {
+        "amount": "25 $",
+        "body": "Un mois de serveur pour diffuser 24 h sur 24."
+      },
+      {
+        "amount": "50 $",
+        "body": "Une émission enregistrée avec un invité de la communauté."
+      },
+      {
+        "amount": "100 $",
+        "body": "Des micros et du matériel pour nos animateurs."
+      }
+    ],
+    "formTitle": "Faire un don",
+    "frequencyLabel": "Fréquence",
+    "once": "Une fois",
+    "monthly": "Mensuel",
+    "amountLabel": "Montant",
+    "otherAmount": "Autre montant",
+    "currency": "$ CA",
+    "submit": "Donner {amount}",
+    "submitNoAmount": "Choisir un montant",
+    "demoTitle": "Merci !",
+    "demoBody": "Ceci est un prototype : le paiement en ligne n’est pas encore activé. Aucun montant n’a été prélevé.",
+    "reset": "Recommencer",
+    "taxNote": "Les reçus fiscaux seront disponibles lorsque l’organisme sera enregistré.",
+    "otherWaysTitle": "D’autres façons d’aider",
+    "otherWays": [
+      {
+        "title": "Devenir commanditaire",
+        "body": "Associez votre entreprise à une émission ou à notre site."
+      },
+      {
+        "title": "Devenir bénévole",
+        "body": "Animation, technique, communication : il y a une place pour vous."
+      },
+      {
+        "title": "Partager",
+        "body": "Parlez d’Ubuntu Radio autour de vous et sur les réseaux sociaux."
+      }
+    ],
+    "contact": "Écrivez-nous : contact à venir",
+    "sponsorsLabel": "Nos commanditaires",
+    "sponsorCtaTitle": "Votre entreprise ici",
+    "sponsorCtaBody": "Rejoignez la communauté d’Ubuntu Radio : devenez commanditaire.",
+    "sponsorCtaLink": "En savoir plus",
+    "otherAmountHint": "Minimum {min}",
+    "perMonth": "{amount} par mois"
+  }
 }

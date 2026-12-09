@@ -13,7 +13,7 @@ Routes use the same French slugs in both languages: `/fr/programme` and `/en/pro
 - [x] **Persistent player:** sticky bottom bar, play/pause, volume, keeps playing across page navigation, shows the current show, or "Ubuntu Radio · Musique en continu" when nothing is scheduled.
 - [x] **On-air logic:** `getCurrentSlot(now)` and `getNextSlot(now)` in `src/lib/schedule.ts`, in America/Moncton time, with tests.
 - [x] **Home page:** hero (slogan, play button), "on air now / up next", featured shows, donate call-to-action.
-- [ ] **Donate & sponsors placeholders:** donate page with a fake button (no payments), sponsor banner slot in the layout.
+- [x] **Donate & sponsors placeholders:** donate page with a fake button (no payments), sponsor banner slot in the layout.
 - [ ] **Review** Codex's PRs.
 
 ## Codex
