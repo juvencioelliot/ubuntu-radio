@@ -40,7 +40,7 @@ Keep the existing token names so pages keep working; change the values and add t
 | `--ink` *(new)* | `#16130f` | Background of black blocks |
 | `--ink-foreground` *(new)* | `#f3ecdd` | Text on black blocks |
 
-Red, mustard and green are also the **show cover colours**. The board's legend seems to give one colour per family of show (roughly 1 · Paroles, 2 · Musique, 3 · Esprit: *to confirm*, the sketch is too small to read). The colour lives in the show data (`Show.cover`), so a show looks the same everywhere and the mapping can change in one place.
+Red, mustard and green are also the **show cover colours**. The board's legend seems to give one colour per family of show (roughly 1 · Paroles, 2 · Musique, 3 · Esprit: *to confirm*, the sketch is too small to read). Each show has a `family` (`talk`, `music`, `spirit`) in its data; `components/ui/family.ts` maps it to a colour and number, so a show looks the same everywhere and the mapping can change in one place.
 
 ### Type (*provisional*)
 Through `next/font/google`, self-hosted:
@@ -67,9 +67,15 @@ The player is the only one: in the layout, it keeps playing across all five view
 | Header: emblem, nav of the 5 views, mobile menu | `components/layout/` | All pages |
 | Footer: black, CPPANB block, nav, legal line | `components/layout/` | All pages |
 | Player: Direct / Replay, volume, "back to live" | `components/player/` | All pages |
-| UI primitives: `Button`, `Tag` (Rotation 24/7, Interactif, En direct), `SectionHeading`, `ShowCover`, `EpisodeNumber`, `Rule` | `components/ui/` (new) | Everyone |
+| UI primitives: `Button`, `Tag` (Rotation 24/7, Interactif, En direct), `SectionHeading`, `ShowCover`, `EpisodeNumber`, `Rule` | `components/ui/` (import from `@/components/ui`) | Everyone |
 
 Primitives go in first, so Codex's pages and Claude's pages are built from the same parts.
+
+Also global since R1: `h1`–`h3` use the condensed face in capitals, and every `rounded-*` class except `rounded-full` is square. Existing pages pick both up without changes.
+
+### Data
+- `Show.family`: sets the cover colour and number.
+- `Episode` (`src/lib/types.ts`) and demo episodes in `src/data/episodes.ts` (`latestEpisodes`, `getEpisode`, `episodesForShow`). No audio yet: `audioUrl` is undefined, so an episode must show as "coming soon", never as playable, until R4 and real or royalty-free audio.
 
 ## Not on the site until confirmed
 - **"Licence SOCAN" badge** in the top bar: only once the licence exists.

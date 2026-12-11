@@ -33,7 +33,7 @@ export default async function HomePage() {
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <PlayButton size="lg" showLabel playLabel={home.listenLive} pauseLabel={home.pause} />
               <Link
-                href={`/${locale}/programme`}
+                href={`/${locale}/grille`}
                 className="rounded-full border border-border px-5 py-2.5 font-medium hover:bg-surface-2"
               >
                 {home.seeSchedule}
@@ -94,7 +94,7 @@ export default async function HomePage() {
           <h2 className="text-2xl font-bold">{home.requestsTitle}</h2>
           <p className="opacity-90">{home.requestsBody}</p>
           <Link
-            href={`/${locale}/dedicaces`}
+            href={`/${locale}/participer`}
             className="mt-2 rounded-full bg-background px-5 py-2.5 font-semibold text-foreground hover:opacity-90"
           >
             {home.requestsCta}

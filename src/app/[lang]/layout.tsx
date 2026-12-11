@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import { Barlow, Barlow_Condensed } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { Player } from "@/components/player/Player";
@@ -9,7 +9,19 @@ import { LOCALES } from "@/lib/types";
 import { getDictionary, getLocale } from "@/lib/i18n";
 import "../globals.css";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
+// Provisional faces from the "Studio & Antenne" board (docs/design/REDESIGN.md).
+const body = Barlow({
+  variable: "--font-body",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
+const condensed = Barlow_Condensed({
+  variable: "--font-condensed",
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  display: "swap",
+});
 
 export function generateStaticParams() {
   return LOCALES.map((lang) => ({ lang }));
@@ -30,7 +42,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   const [locale, dict] = await Promise.all([getLocale(), getDictionary()]);
   return (
-    <html lang={locale} className={`${geistSans.variable} h-full antialiased`}>
+    <html lang={locale} className={`${body.variable} ${condensed.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans">
         <PlayerProvider>
           <Header />

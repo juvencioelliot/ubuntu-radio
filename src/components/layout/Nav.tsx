@@ -34,9 +34,9 @@ export function NavView({ locale, labels, pathname }: NavProps & { pathname: str
   const base = `/${locale}`;
   const links = [
     { href: base, label: labels.home },
-    { href: `${base}/programme`, label: labels.schedule },
+    { href: `${base}/grille`, label: labels.schedule },
     { href: `${base}/emissions`, label: labels.shows },
-    { href: `${base}/dedicaces`, label: labels.requests },
+    { href: `${base}/participer`, label: labels.requests },
   ];
   const isActive = (href: string) =>
     pathname !== null && (href === base ? pathname === base : pathname.startsWith(href));

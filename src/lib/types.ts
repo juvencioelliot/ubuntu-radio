@@ -27,6 +27,13 @@ export type ShowFormat =
   | "magazine"
   | "spiritual";
 
+/**
+ * Family of show. It sets the cover colour everywhere (red, mustard, green) and the
+ * number on its cover. Provisional mapping, read from the board's legend.
+ */
+export const SHOW_FAMILIES = ["talk", "music", "spirit"] as const;
+export type ShowFamily = (typeof SHOW_FAMILIES)[number];
+
 export interface Show {
   /** URL id, e.g. /fr/emissions/demandez-et-dediez */
   slug: string;
@@ -36,6 +43,7 @@ export interface Show {
   tagline: Localized;
   description: Localized;
   format: ShowFormat;
+  family: ShowFamily;
   /** Host display names. Empty until hosts are confirmed. */
   hosts: string[];
   /** Duration in minutes. */
@@ -53,6 +61,24 @@ export interface ScheduleSlot {
   /** Exclusive. "00:00" means midnight at the end of `day`. */
   end: Time;
   kind: SlotKind;
+}
+
+/** "YYYY-MM-DD", the day an episode first aired, in the station time zone. */
+export type IsoDate = `${number}-${number}-${number}`;
+
+/** A recorded episode, available as a replay or podcast. */
+export interface Episode {
+  /** URL id, unique across all episodes. */
+  slug: string;
+  showSlug: Show["slug"];
+  title: Localized;
+  summary?: Localized;
+  airedOn: IsoDate;
+  durationMinutes: number;
+  /** Path under /public or a full URL. Undefined while the audio isn't available yet. */
+  audioUrl?: string;
+  /** Demo data, not a real broadcast. Shown with a "demo" mention. */
+  demo?: boolean;
 }
 
 /** A listener request for "Demandez et Dédiez". */

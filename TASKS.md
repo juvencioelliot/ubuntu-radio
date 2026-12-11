@@ -47,7 +47,7 @@ The board is a low-resolution sketch: build everything through tokens and `compo
 **No broken links.** Every merge deploys, so a link goes live only with or after its page: the nav gets "Replays" in the PR that merges after C4, not before.
 
 ### Claude
-- [ ] **R1 Foundations:** new tokens and fonts in `globals.css` and the layout, light only; `components/ui/*` (`Button`, `Tag`, `SectionHeading`, `ShowCover`, `EpisodeNumber`, `Rule`); placeholder emblem in `Logo.tsx`. Contract: `Show.cover` (colour and family label) in `types.ts`, and an `Episode` type with demo data in `src/data/episodes.ts` (royalty-free audio only).
+- [x] **R1 Foundations:** (Claude) new tokens and fonts in `globals.css` and the layout, light only; `components/ui/*` (`Button`, `Tag`, `SectionHeading`, `ShowCover`, `EpisodeNumber`, `Rule`); placeholder emblem in `Logo.tsx`. Contract: `Show.family` in `types.ts`, and an `Episode` type with demo data in `src/data/episodes.ts` (no audio yet).
 - [ ] **R2 Site shell:** top bar (CPPANB, Moncton time, FR/EN, no SOCAN badge yet), header and mobile menu with the views that exist (En direct, Grille, Émissions, Participer; Replays is added once C4 is merged), black footer, restyled player. *After R1.*
 - [ ] **R3 Home "En direct":** hero with on-air card and waveform, "Aujourd'hui" list, latest episodes, and the "Participer à la radio" section as on the board: the real dedication form and the sponsorship block, reusing C5's components (not a copy). Until C5 is merged, that section is two links to `/participer#dedicace` and `/participer#commandite`. *After R2.*
 - [ ] **R4 Player replay mode:** Direct / Replay switch, play an episode, "back to live". *After R1 and C4.*
