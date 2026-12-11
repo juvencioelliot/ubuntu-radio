@@ -127,6 +127,23 @@
     "hosts": "Animation",
     "unconfirmed": "À confirmer"
   },
+  "participate": {
+    "title": "Participer à la radio",
+    "dedication": "Envoyer une dédicace",
+    "sponsorship": {
+      "title": "Proposer une commandite",
+      "intro": "Présentez votre projet de commandite pour une émission ou un événement d’Ubuntu Radio.",
+      "required": "Tous les champs sont obligatoires.",
+      "organization": "Nom de l’organisme ou de l’entreprise",
+      "email": "Courriel de contact",
+      "proposal": "Votre proposition",
+      "submit": "Envoyer la proposition",
+      "sending": "Envoi en cours…",
+      "received": "Votre proposition de commandite a été reçue. Merci !",
+      "invalid": "Vérifiez le courriel et le contenu des champs.",
+      "unavailable": "Nous n’avons pas pu enregistrer votre proposition. Veuillez réessayer."
+    }
+  },
   "requests": {
     "title": "Demandes et dédicaces",
     "intro": "Demandez une chanson pour l’émission Demandez et Dédiez. Vous pouvez la dédier à quelqu’un et saluer jusqu’à trois personnes à l’antenne.",

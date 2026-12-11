@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useRef, useState, type ChangeEvent } from "react";
+import { Button } from "@/components/ui";
 import { submitRequest } from "@/app/[lang]/participer/actions";
 import type { Dictionary } from "@/lib/i18n";
 import {
@@ -12,9 +13,7 @@ import {
 } from "./request-fields";
 
 const inputClass =
-  "w-full rounded-xl border border-muted bg-background px-3 py-2.5 text-foreground";
-const buttonClass =
-  "min-h-11 w-full rounded-xl bg-primary px-5 py-2.5 font-semibold text-primary-foreground hover:bg-primary/90 aria-disabled:opacity-60 sm:w-auto";
+  "w-full min-w-0 border border-border bg-surface px-3 py-2.5 text-foreground";
 
 type Labels = Dictionary["requests"]["form"];
 
@@ -61,13 +60,13 @@ function Form({
   }, [state]);
 
   return (
-    <div className="rounded-3xl border border-border bg-surface p-5 sm:p-8">
+    <div className="border-t border-border-soft pt-5">
       {state === "received" ? (
         <>
           <p ref={receiptRef} tabIndex={-1} className="mb-5 font-semibold">{labels.received}</p>
-          <button type="button" onClick={onReset} className={buttonClass}>
+          <Button variant="outline" type="button" onClick={onReset}>
             {labels.sendAnother}
-          </button>
+          </Button>
         </>
       ) : (
         <form
@@ -139,9 +138,9 @@ function Form({
           <p className="text-sm text-muted">{labels.publicNotice}</p>
           {state === "invalid" && <p role="alert" className="font-medium">{labels.invalid}</p>}
           {state === "unavailable" && <p role="alert" className="font-medium">{labels.unavailable}</p>}
-          <button type="submit" aria-disabled={pending} className={buttonClass}>
+          <Button variant="outline" type="submit" aria-disabled={pending}>
             {pending ? labels.sending : labels.submit}
-          </button>
+          </Button>
         </form>
       )}
     </div>
