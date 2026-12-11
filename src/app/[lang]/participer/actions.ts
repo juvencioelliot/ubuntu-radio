@@ -10,6 +10,12 @@ import {
 } from "@/components/requests/request-fields";
 import { addRequest, markPlayed } from "@/lib/requests-store";
 
+import { hasHostSession, startHostSession } from "./animateur/session";
+
+export async function loginHost(_previous: boolean | null, data: FormData): Promise<boolean> {
+  return data instanceof FormData && startHostSession(data.get("password"));
+}
+
 export async function submitRequest(
   _state: RequestFormState,
   formData: FormData,
@@ -57,6 +63,8 @@ export async function playRequest(id: string): Promise<boolean> {
   if (typeof id !== "string" || !/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(id)) {
     return false;
   }
+
+  if (!(await hasHostSession())) return false;
 
   try {
     await markPlayed(id);
