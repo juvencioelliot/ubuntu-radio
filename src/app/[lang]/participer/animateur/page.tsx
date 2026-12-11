@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { io } from "next/cache";
 import { HostLogin } from "@/components/requests/HostLogin";
 import { hasHostSession } from "./session";
 import { Suspense } from "react";
@@ -38,6 +39,7 @@ async function RequestList({
   fields: Dictionary["requests"]["form"]["fields"];
   locale: Locale;
 }) {
+  await io();
   if (!(await hasHostSession())) return <HostLogin labels={labels.login} />;
   const requests = await listRequests().catch(() => null);
   if (!requests) return <p role="alert">{labels.loadError}</p>;
