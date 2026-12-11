@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useRef, useState } from "react";
+import { useActionState, useEffect, useId, useRef, useState } from "react";
 import { submitSponsorship } from "@/app/[lang]/participer/sponsorship-action";
 import { Button } from "@/components/ui";
 import type { Dictionary } from "@/lib/i18n";
@@ -9,6 +9,7 @@ import { sponsorshipFields } from "./sponsorship-fields";
 export function SponsorshipForm({ labels }: { labels: Dictionary["participate"]["sponsorship"] }) {
   const [state, action, pending] = useActionState(submitSponsorship, "idle");
   const [values, setValues] = useState({ organization: "", email: "", proposal: "" });
+  const emailHint = useId();
   const receipt = useRef<HTMLParagraphElement>(null);
   useEffect(() => {
     if (state === "received") receipt.current?.focus();
@@ -30,10 +31,11 @@ export function SponsorshipForm({ labels }: { labels: Dictionary["participate"][
           <label key={name} className="block space-y-1.5">
             <span className="block text-sm font-semibold">{labels[name]}</span>
             {name === "proposal" ? <textarea {...props} rows={5} /> :
-              <input {...props} type={name === "email" ? "email" : "text"} autoComplete={name} />}
+              <input {...props} aria-describedby={name === "email" ? emailHint : undefined} type={name === "email" ? "email" : "text"} autoComplete={name} />}
           </label>
         );
       })}
+      <p id={emailHint} className="text-sm text-muted">{labels.emailUse}</p>
       {state === "invalid" || state === "unavailable" ? <p role="alert">{labels[state]}</p> : null}
       <Button variant="outline" type="submit" disabled={pending}>{pending ? labels.sending : labels.submit}</Button>
     </form>

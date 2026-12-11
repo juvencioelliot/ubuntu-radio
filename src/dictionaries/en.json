@@ -130,10 +130,18 @@
   "participate": {
     "title": "Get involved",
     "dedication": "Send a dedication",
+    "host": {
+      "title": "Host desk",
+      "loading": "Loading the host desk…",
+      "proposals": "Sponsorship proposals",
+      "empty": "No sponsorship proposals yet.",
+      "loadError": "We couldn’t load the sponsorship proposals. Refresh the page to try again."
+    },
     "sponsorship": {
       "title": "Propose a sponsorship",
       "intro": "Tell us how you would like to sponsor an Ubuntu Radio show or event.",
       "required": "All fields are required.",
+      "emailUse": "We’ll only use this email address to reply to your proposal.",
       "organization": "Organization or business name",
       "email": "Contact email",
       "proposal": "Your proposal",

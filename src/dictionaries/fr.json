@@ -130,10 +130,18 @@
   "participate": {
     "title": "Participer à la radio",
     "dedication": "Envoyer une dédicace",
+    "host": {
+      "title": "Régie",
+      "loading": "Chargement de la régie…",
+      "proposals": "Propositions de commandite",
+      "empty": "Aucune proposition de commandite pour le moment.",
+      "loadError": "Impossible de charger les propositions de commandite. Actualisez la page pour réessayer."
+    },
     "sponsorship": {
       "title": "Proposer une commandite",
       "intro": "Présentez votre projet de commandite pour une émission ou un événement d’Ubuntu Radio.",
       "required": "Tous les champs sont obligatoires.",
+      "emailUse": "Nous utiliserons ce courriel uniquement pour répondre à votre proposition.",
       "organization": "Nom de l’organisme ou de l’entreprise",
       "email": "Courriel de contact",
       "proposal": "Votre proposition",
