@@ -50,7 +50,7 @@ export default async function ShowPage(props: Props) {
         </ul>
       ) : <p className="text-muted">{dict.schedule.noShows}</p>}
       {show.slug === "demandez-et-dediez" && (
-        <Link href={`/${locale}/dedicaces`} className="mt-6 inline-block font-semibold underline">
+        <Link href={`/${locale}/participer`} className="mt-6 inline-block font-semibold underline">
           {dict.home.requestsCta}
         </Link>
       )}

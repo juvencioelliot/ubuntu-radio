@@ -51,7 +51,7 @@ The board is a low-resolution sketch: build everything through tokens and `compo
 - [ ] **R4 Player replay mode:** Direct / Replay switch, play an episode, "back to live". *After R1 and C4.*
 
 ### Codex
-- [ ] **C1 Route moves:** `/programme` → `/grille`, `/dedicaces` → `/participer` (host view: `/participer/animateur`), with permanent redirects in `next.config.ts`; update links in your own files. Claude updates the nav in R2. *Can start now.*
+- [x] **C1 Route moves:** (Codex) `/programme` → `/grille`, `/dedicaces` → `/participer` (host view: `/participer/animateur`), with permanent redirects in `next.config.ts`; update links in your own files. Claude updates the nav in R2. *Can start now.*
 - [ ] **C2 Grille** restyle. *After R1.*
 - [ ] **C3 Émissions & fiches** restyle with `ShowCover`. *After R1.*
 - [ ] **C4 Replays & balados** `/replays`: episode list from `src/data/episodes.ts`, "Écouter" hands the episode to the player (contract agreed in R1). *After R1.*

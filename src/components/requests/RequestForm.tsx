@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useRef, useState, type ChangeEvent } from "react";
-import { submitRequest } from "@/app/[lang]/dedicaces/actions";
+import { submitRequest } from "@/app/[lang]/participer/actions";
 import type { Dictionary } from "@/lib/i18n";
 import {
   maxShoutOuts,
