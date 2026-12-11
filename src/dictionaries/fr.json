@@ -99,7 +99,9 @@
     "upNext": "Ensuite :",
     "loading": "Connexion…",
     "unavailable": "Flux indisponible pour le moment",
-    "region": "Lecteur radio"
+    "region": "Lecteur radio",
+    "listenEpisode": "Écouter",
+    "comingSoon": "Bientôt disponible"
   },
   "schedule": {
     "title": "Programme de la semaine",
