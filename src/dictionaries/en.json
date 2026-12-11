@@ -143,7 +143,7 @@
       },
       "shoutOuts": "Shout-outs",
       "shoutOut": "Name {number}",
-      "publicNotice": "Requests are visible on the demo’s public host page and may be read on air.",
+      "publicNotice": "Station hosts can see your request and may read it on air.",
       "submit": "Send request",
       "sending": "Sending…",
       "received": "We received your request. Thanks for listening to Ubuntu Radio!",
@@ -165,7 +165,12 @@
       },
       "markPlayed": "Mark as played",
       "saving": "Saving…",
-      "saveError": "We couldn’t update this request. Please try again."
+      "saveError": "We couldn’t update this request. Please try again.",
+      "login": {
+        "password": "Host password",
+        "submit": "Sign in",
+        "error": "Sign-in failed."
+      }
     }
   },
   "donate": {
