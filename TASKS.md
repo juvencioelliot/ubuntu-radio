@@ -78,7 +78,7 @@ Roughly in the order they unblock things:
 ## Claude / Codex can build
 
 ### Stage 1: no outside accounts needed
-- [ ] **Protect the host view:** a simple login for `/[lang]/participer/animateur` (e.g. one shared password from an env var). The page is public right now. Check that old `/dedicaces/animateur` bookmarks land on the same protected page, in both languages.
+- [x] (Codex) **Protect the host view:** shared-password login for `/[lang]/participer/animateur` and authorization for marking requests as played. Old host bookmarks redirect to the protected page.
 - [ ] **Rate-limit requests:** limit how often one visitor can submit (`@upstash/ratelimit`, same Redis). Turnstile comes in stage 2.
 - [ ] **About page** `/[lang]/a-propos`: mission, the Ubuntu meaning, the team (text from `PLAN.md` and the roadmap docx).
 - [ ] **Contact page** `/[lang]/contact`: a form saving to Redis like requests (email delivery once the domain exists).
