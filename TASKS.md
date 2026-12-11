@@ -38,8 +38,31 @@ The order follows `PLAN.md` (section 3). Each phase still has two kinds of work:
 
 Pick the next unchecked task in order. Agents: add your name when you start one, e.g. `[~] (Codex)`.
 
+## Redesign: "Studio & Antenne" (do this first)
+Spec, tokens and assets: `docs/design/REDESIGN.md`. Board: `docs/design/board-studio-antenne-v4.25.webp`.
+The board is a low-resolution sketch: build everything through tokens and `components/ui/*` so values are easy to fix when the full-size file arrives.
+
+**Order.** R1 and C1 start now, in parallel. Everything else waits for R1 to be merged (it sets the tokens, fonts and shared parts). After that, Claude and Codex work in parallel on their own files.
+
+### Claude
+- [ ] **R1 Foundations:** new tokens and fonts in `globals.css` and the layout, light only; `components/ui/*` (`Button`, `Tag`, `SectionHeading`, `ShowCover`, `EpisodeNumber`, `Rule`); placeholder emblem in `Logo.tsx`. Contract: `Show.cover` (colour and family label) in `types.ts`, and an `Episode` type with demo data in `src/data/episodes.ts` (royalty-free audio only).
+- [ ] **R2 Site shell:** top bar (CPPANB, Moncton time, FR/EN, no SOCAN badge yet), header with the 5 views and mobile menu, black footer, restyled player. *After R1.*
+- [ ] **R3 Home "En direct":** hero with on-air card and waveform, "Aujourd'hui" list, latest episodes, "Participer" teaser. *After R2.*
+- [ ] **R4 Player replay mode:** Direct / Replay switch, play an episode, "back to live". *After R1 and C4.*
+
+### Codex
+- [ ] **C1 Route moves:** `/programme` → `/grille`, `/dedicaces` → `/participer` (host view: `/participer/animateur`), with permanent redirects in `next.config.ts`; update links in your own files. Claude updates the nav in R2. *Can start now.*
+- [ ] **C2 Grille** restyle. *After R1.*
+- [ ] **C3 Émissions & fiches** restyle with `ShowCover`. *After R1.*
+- [ ] **C4 Replays & balados** `/replays`: episode list from `src/data/episodes.ts`, "Écouter" hands the episode to the player (contract agreed in R1). *After R1.*
+- [ ] **C5 Participer:** dedication form restyle plus a new "Proposer une commandite" form, saved to Redis through its own store module like requests. *After R1.*
+
+### Together
+- [ ] **QA pass:** 375 px and 1200 px against the board, FR/EN, the board's contrast table (WCAG AA), keyboard use of the player. Each agent reviews the other's PRs as usual.
+
 ## Needs you / the association
 Roughly in the order they unblock things:
+- [ ] **Redesign inputs:** the full-size board (Figma, PDF or large PNG) with font names and colour values; the logo as a vector (SVG) and the simplified emblem; the association's OK on the CPPANB wording; answers to the board's "À confirmer" notes (show names, times, cover colours).
 - [ ] **Domain and email:** register e.g. `ubunturadio.ca` (~$15–25/yr) and set up `info@` and `requests@`. Unblocks: custom domain on Vercel, contact page.
 - [ ] **Licences:** apply for SOCAN (Tariff 22) and Re:Sound (Tariff 8). No copyrighted music goes out publicly until both exist.
 - [ ] **Brand:** a logo and confirmed colours. The site's terracotta, ochre and green are placeholders.

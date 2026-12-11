@@ -22,7 +22,7 @@ Read by **both Claude Code and Codex** (`CLAUDE.md` imports this file). Keep it 
 
 ## Project
 Community web radio, *La voix des Afro-descendants du Nouveau-Brunswick*. Full plan: `PLAN.md`.
-**Status:** the demo prototype is built and live. Next tasks: **After the demo** in `TASKS.md`. Keep things simple: no CMS or AzuraCast until their stage comes up.
+**Status:** the demo prototype is built and live. Current work: the **Redesign** in `TASKS.md` (spec: `docs/design/REDESIGN.md`), then the rest of **After the demo**. Keep things simple: no CMS or AzuraCast until their stage comes up.
 
 ## Stack
 - Next.js 16 (App Router, `cacheComponents` on), React 19, TypeScript, Tailwind CSS 4.
@@ -52,6 +52,7 @@ src/
   dictionaries/      fr.json, en.json (UI strings)
   proxy.ts           redirects / to /fr or /en
 public/audio/        demo audio (royalty-free only)
+docs/design/         redesign spec, board and brand assets
 ```
 
 ## Rules
@@ -68,10 +69,10 @@ public/audio/        demo audio (royalty-free only)
 ## File ownership (to avoid conflicts)
 | Area | Owner | Files |
 |---|---|---|
-| Data contract & config | Claude | `src/lib/types.ts`, `src/lib/config.ts`, `src/lib/i18n.ts`, `src/data/schedule.ts` |
-| Layout, design, player, home | Claude | `src/app/[lang]/layout.tsx`, `src/app/[lang]/page.tsx`, `src/components/layout/*`, `src/components/player/*`, `src/app/globals.css` |
-| Schedule & show pages | Codex | `src/app/[lang]/programme/*`, `src/app/[lang]/emissions/*`, `src/components/schedule/*`, `src/components/shows/*` |
-| Requests & dedications | see `TASKS.md` | `src/app/[lang]/dedicaces/*`, `src/components/requests/*` |
+| Data contract & config | Claude | `src/lib/types.ts`, `src/lib/config.ts`, `src/lib/i18n.ts`, `src/data/schedule.ts`, `src/data/episodes.ts`, `next.config.ts` (anyone moving a route may add its redirect) |
+| Layout, design, player, home | Claude | `src/app/[lang]/layout.tsx`, `src/app/[lang]/page.tsx`, `src/components/layout/*`, `src/components/player/*`, `src/components/home/*`, `src/components/ui/*`, `src/app/globals.css` |
+| Schedule, shows & replays | Codex | `src/app/[lang]/grille/*`, `src/app/[lang]/emissions/*`, `src/app/[lang]/replays/*`, `src/components/schedule/*`, `src/components/shows/*`, `src/components/replays/*` |
+| Participate (dedications, sponsorship) | Codex | `src/app/[lang]/participer/*`, `src/components/requests/*`, `src/components/participate/*`, `src/lib/requests-store.ts`, `src/lib/sponsorship-store.ts` |
 | Show texts | Codex may edit text values | `src/data/shows.ts` (values only, not the structure) |
 
 Need a change to a file you don't own? Don't edit it: add a line under **Contract change requests** in `TASKS.md`.
