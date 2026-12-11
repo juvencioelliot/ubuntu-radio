@@ -1,45 +1,36 @@
 @import "tailwindcss";
 
 /*
- * Ubuntu Radio design tokens. OWNER: Claude.
- * Placeholder brand (no official identity yet): warm earth tones, ochre and forest green.
- * Use the Tailwind names (bg-surface, text-muted, bg-primary…) rather than raw colours.
+ * Ubuntu Radio design tokens: "Studio & Antenne". OWNER: Claude.
+ * Spec: docs/design/REDESIGN.md. Values are provisional until the full visual kit arrives.
+ * Use the Tailwind names (bg-surface, text-muted, bg-primary, bg-ink…) rather than raw colours.
+ * Light only for now: the board has no dark version.
+ *
+ * Contrast (WCAG AA, checked): foreground, muted, primary and live text are ≥ 4.5:1 on
+ * background, surface and surface-2. Mustard (accent) is a fill colour: put ink text on it,
+ * never use it as text on paper.
  */
 :root {
-  --background: #fbf6ee;
-  --surface: #ffffff;
-  --surface-2: #f3ebdf;
-  --foreground: #1f1a15;
-  --muted: #6b5f52;
-  --border: #e4d8c8;
-  --primary: #b4471b; /* terracotta */
-  --primary-foreground: #ffffff;
-  --accent: #d99a1e; /* ochre */
-  --accent-foreground: #1f1a15;
-  --secondary: #1f6b4f; /* forest green */
-  --secondary-foreground: #ffffff;
-  --live: #d62d2d;
-  --focus: #1f1a15; /* ≥ 3:1 against background, surface and surface-2 */
+  color-scheme: light;
+  --background: #f3ecdd; /* cream paper */
+  --surface: #fbf7ee;
+  --surface-2: #e9e0cd;
+  --foreground: #16130f; /* ink */
+  --muted: #5f574b;
+  --border: #16130f; /* rules are ink */
+  --border-soft: #cfc3ab; /* quiet separators inside lists */
+  --primary: #1f6b3b; /* green: main actions */
+  --primary-foreground: #fbf7ee;
+  --accent: #d9a21b; /* mustard: fills only */
+  --accent-foreground: #16130f;
+  --secondary: #b81d2b; /* red */
+  --secondary-foreground: #fbf7ee;
+  --live: #b81d2b;
+  --ink: #16130f; /* black blocks: on-air card, footer, player */
+  --ink-foreground: #f3ecdd;
+  --ink-muted: #b9ad98;
+  --focus: #16130f;
   --player-height: 4.5rem;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #15110d;
-    --surface: #1f1914;
-    --surface-2: #2a221b;
-    --foreground: #f4ece1;
-    --muted: #b3a593;
-    --border: #3a3028;
-    --primary: #e2683a;
-    --primary-foreground: #15110d;
-    --accent: #f0b43c;
-    --accent-foreground: #15110d;
-    --secondary: #4fae86;
-    --secondary-foreground: #15110d;
-    --live: #ff5a5a;
-    --focus: #f4ece1;
-  }
 }
 
 @theme inline {
@@ -49,6 +40,7 @@
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-border: var(--border);
+  --color-border-soft: var(--border-soft);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-accent: var(--accent);
@@ -56,7 +48,21 @@
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-live: var(--live);
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+  --color-ink-muted: var(--ink-muted);
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-condensed), "Arial Narrow", ui-sans-serif, sans-serif;
+
+  /* Square corners everywhere. rounded-full still makes circles. */
+  --radius-xs: 0;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-2xl: 0;
+  --radius-3xl: 0;
+  --radius-4xl: 0;
 }
 
 body {
@@ -64,6 +70,17 @@ body {
   color: var(--foreground);
   /* Room for the fixed player bar. */
   padding-bottom: var(--player-height);
+}
+
+/* Headings use the condensed display face, in capitals. */
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 1;
+  letter-spacing: 0.005em;
 }
 
 :focus-visible {

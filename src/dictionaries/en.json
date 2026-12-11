@@ -99,7 +99,9 @@
     "upNext": "Up next:",
     "loading": "Connecting…",
     "unavailable": "Stream unavailable right now",
-    "region": "Radio player"
+    "region": "Radio player",
+    "listenEpisode": "Listen",
+    "comingSoon": "Coming soon"
   },
   "schedule": {
     "title": "Weekly schedule",
