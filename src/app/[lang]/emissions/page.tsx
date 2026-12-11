@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { SectionHeading, ShowCover } from "@/components/ui";
 import { slotsForShow } from "@/data/schedule";
 import { WEEKDAYS } from "@/lib/types";
 import { formatWhen } from "@/components/home/ShowCard";
@@ -15,7 +15,7 @@ export default async function ShowsPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-      <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{nav.shows}</h1>
+      <SectionHeading as="h1" title={nav.shows} />
       <p className="mt-2 mb-7 text-sm text-muted">{schedule.timeZone}</p>
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {shows.map((show) => {
@@ -23,22 +23,18 @@ export default async function ShowsPage() {
             WEEKDAYS.indexOf(a.day) - WEEKDAYS.indexOf(b.day) || a.start.localeCompare(b.start));
           const kinds = [...new Set(slots.map((slot) => slot.kind))];
           return (
-            <article key={show.slug} className="rounded-2xl border border-border bg-surface p-5">
-              <p className="text-xs font-semibold uppercase tracking-wide text-muted">{home.formats[show.format]}</p>
-              <h2 className="mt-2 text-xl font-bold">
-                <Link href={`/${locale}/emissions/${show.slug}`} className="underline underline-offset-2">
-                  {show.title}
-                </Link>
-              </h2>
-              <p className="my-3 text-muted">{show.tagline[locale]}</p>
-              <ul className="space-y-1 text-sm">
-                {kinds.map((kind) => (
-                  <li key={kind}>
-                    {schedule.kinds[kind]} · {formatWhen(slots.filter((slot) => slot.kind === kind), home.weekdaysShort)}
-                  </li>
-                ))}
-              </ul>
-            </article>
+            <ShowCover
+              key={show.slug}
+              family={show.family}
+              title={show.title}
+              subtitle={show.tagline[locale]}
+              label={home.formats[show.format]}
+              headingLevel="h2"
+              href={`/${locale}/emissions/${show.slug}`}
+              footer={kinds.map((kind) =>
+                `${schedule.kinds[kind]} · ${formatWhen(slots.filter((slot) => slot.kind === kind), home.weekdaysShort)}`
+              ).join(" / ")}
+            />
           );
         })}
       </div>

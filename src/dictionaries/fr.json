@@ -124,6 +124,8 @@
     "onAir": "En ce moment"
   },
   "shows": {
+    "episodes": "Épisodes",
+    "demo": "Démo",
     "hosts": "Animation",
     "unconfirmed": "À confirmer"
   },

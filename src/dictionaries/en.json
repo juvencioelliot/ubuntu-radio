@@ -124,6 +124,8 @@
     "onAir": "On air now"
   },
   "shows": {
+    "episodes": "Episodes",
+    "demo": "Demo",
     "hosts": "Hosts",
     "unconfirmed": "To be confirmed"
   },
