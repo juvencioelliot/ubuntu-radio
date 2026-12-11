@@ -103,6 +103,10 @@
     "listenEpisode": "Écouter",
     "comingSoon": "Bientôt disponible"
   },
+  "replays": {
+    "title": "Replays & balados",
+    "demo": "Démo"
+  },
   "schedule": {
     "title": "Programme de la semaine",
     "timeZone": "Toutes les heures sont à l’heure de l’Atlantique.",

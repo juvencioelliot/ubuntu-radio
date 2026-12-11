@@ -56,7 +56,7 @@ The board is a low-resolution sketch: build everything through tokens and `compo
 - [x] **C1 Route moves:** (Codex, #15) `/programme` → `/grille`, `/dedicaces` → `/participer` (host view: `/participer/animateur`), with permanent redirects in `next.config.ts`; update links in your own files. Claude updates the nav in R2. *Can start now.*
 - [ ] **C2 Grille** restyle. *After R1.*
 - [ ] **C3 Émissions & fiches** restyle with `ShowCover`. *After R1.*
-- [ ] **C4 Replays & balados** `/replays`: episode list from `src/data/episodes.ts`. Each row's play control is `<EpisodePlayButton episode={…} title={…} labels={{ listen: dict.player.listenEpisode, comingSoon: dict.player.comingSoon }} />` from `@/components/player/EpisodePlayButton`, nothing else: it shows "Bientôt disponible" until the episode is playable, so no row ever offers a dead control. Today every demo episode shows "Bientôt disponible". *After R1.*
+- [x] (Codex) **C4 Replays & balados** `/replays`: episode list from `src/data/episodes.ts`. Each row's play control is `<EpisodePlayButton episode={…} title={…} labels={{ listen: dict.player.listenEpisode, comingSoon: dict.player.comingSoon }} />` from `@/components/player/EpisodePlayButton`, nothing else: it shows "Bientôt disponible" until the episode is playable, so no row ever offers a dead control. Today every demo episode shows "Bientôt disponible". *After R1.*
 - [ ] **C5 Participer:** dedication form restyle plus a new "Proposer une commandite" form, saved to Redis through its own store module like requests. Sections get the ids `dedicace` and `commandite`, and both forms are components the home page can reuse. *After R1.*
 
 ### Together
