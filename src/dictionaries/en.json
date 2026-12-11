@@ -103,6 +103,10 @@
     "listenEpisode": "Listen",
     "comingSoon": "Coming soon"
   },
+  "replays": {
+    "title": "Replays & podcasts",
+    "demo": "Demo"
+  },
   "schedule": {
     "title": "Weekly schedule",
     "timeZone": "All times are Atlantic time.",
