@@ -139,7 +139,7 @@
       },
       "shoutOuts": "Salutations à l’antenne",
       "shoutOut": "Nom {number}",
-      "publicNotice": "Les demandes sont visibles sur la page publique d’animation de la démo et peuvent être lues à l’antenne.",
+      "publicNotice": "L’équipe d’animation peut consulter votre demande et la lire à l’antenne.",
       "submit": "Envoyer la demande",
       "sending": "Envoi en cours…",
       "received": "Nous avons reçu votre demande. Merci d’écouter Ubuntu Radio !",
@@ -161,7 +161,12 @@
       },
       "markPlayed": "Marquer comme diffusée",
       "saving": "Enregistrement…",
-      "saveError": "Nous n’avons pas pu mettre à jour cette demande. Veuillez réessayer."
+      "saveError": "Nous n’avons pas pu mettre à jour cette demande. Veuillez réessayer.",
+      "login": {
+        "password": "Mot de passe de l’équipe d’animation",
+        "submit": "Se connecter",
+        "error": "La connexion a échoué."
+      }
     }
   },
   "donate": {
