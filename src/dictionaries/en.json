@@ -127,6 +127,23 @@
     "hosts": "Hosts",
     "unconfirmed": "To be confirmed"
   },
+  "participate": {
+    "title": "Get involved",
+    "dedication": "Send a dedication",
+    "sponsorship": {
+      "title": "Propose a sponsorship",
+      "intro": "Tell us how you would like to sponsor an Ubuntu Radio show or event.",
+      "required": "All fields are required.",
+      "organization": "Organization or business name",
+      "email": "Contact email",
+      "proposal": "Your proposal",
+      "submit": "Send proposal",
+      "sending": "Sending…",
+      "received": "We received your sponsorship proposal. Thank you!",
+      "invalid": "Check the email address and the contents of each field.",
+      "unavailable": "We couldn’t save your proposal. Please try again."
+    }
+  },
   "requests": {
     "title": "Song requests and dedications",
     "intro": "Request a song for Demandez et Dédiez. You can dedicate it to someone and send up to three shout-outs on air.",

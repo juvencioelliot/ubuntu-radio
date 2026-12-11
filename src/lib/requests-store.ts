@@ -9,7 +9,7 @@ type NewRequest = Omit<DedicationRequest, "id" | "createdAt" | "status">;
 const REQUESTS_KEY = `ubuntu-radio:${process.env.VERCEL_ENV ?? "development"}:dedications`;
 let redis: Redis | undefined;
 
-function getRedis(): Redis {
+export function getRedis(): Redis {
   if (redis) return redis;
 
   const options = { signal: () => AbortSignal.timeout(5000) };
