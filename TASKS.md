@@ -54,8 +54,8 @@ The board is a low-resolution sketch: build everything through tokens and `compo
 
 ### Codex
 - [x] **C1 Route moves:** (Codex, #15) `/programme` → `/grille`, `/dedicaces` → `/participer` (host view: `/participer/animateur`), with permanent redirects in `next.config.ts`; update links in your own files. Claude updates the nav in R2. *Can start now.*
-- [ ] **C2 Grille** restyle. *After R1.*
-- [ ] **C3 Émissions & fiches** restyle with `ShowCover`. *After R1.*
+- [x] (Codex) **C2 Grille** restyle. *After R1.*
+- [x] (Codex) **C3 Émissions & fiches** restyle with `ShowCover`. *After R1.*
 - [x] (Codex) **C4 Replays & balados** `/replays`: episode list from `src/data/episodes.ts`. Each row's play control is `<EpisodePlayButton episode={…} title={…} labels={{ listen: dict.player.listenEpisode, comingSoon: dict.player.comingSoon }} />` from `@/components/player/EpisodePlayButton`, nothing else: it shows "Bientôt disponible" until the episode is playable, so no row ever offers a dead control. Today every demo episode shows "Bientôt disponible". *After R1.*
 - [ ] **C5 Participer:** dedication form restyle plus a new "Proposer une commandite" form, saved to Redis through its own store module like requests. Sections get the ids `dedicace` and `commandite`, and both forms are components the home page can reuse. *After R1.*
 
@@ -78,7 +78,7 @@ Roughly in the order they unblock things:
 ## Claude / Codex can build
 
 ### Stage 1: no outside accounts needed
-- [ ] **Protect the host view:** a simple login for `/[lang]/participer/animateur` (e.g. one shared password from an env var). The page is public right now. Check that old `/dedicaces/animateur` bookmarks land on the same protected page, in both languages.
+- [x] (Codex) **Protect the host view:** shared-password login for `/[lang]/participer/animateur` and authorization for marking requests as played. Old host bookmarks redirect to the protected page.
 - [ ] **Rate-limit requests:** limit how often one visitor can submit (`@upstash/ratelimit`, same Redis). Turnstile comes in stage 2.
 - [ ] **About page** `/[lang]/a-propos`: mission, the Ubuntu meaning, the team (text from `PLAN.md` and the roadmap docx).
 - [ ] **Contact page** `/[lang]/contact`: a form saving to Redis like requests (email delivery once the domain exists).
