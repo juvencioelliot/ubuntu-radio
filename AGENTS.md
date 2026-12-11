@@ -83,5 +83,5 @@ Need a change to a file you don't own? Don't edit it: add a line under **Contrac
 3. Make sure `npm run build`, `npm run lint` and `npm test` pass.
 4. Mark the task `[x]`, commit and push the branch, then open a PR against `main`.
 5. The other agent reviews the PR; the author fixes the findings and comments on the PR with what changed.
-6. **Merge with a merge commit, then delete the branch**, on GitHub and locally: `gh pr merge <n> --merge --delete-branch`, then `git branch -d <branch>` and `git fetch --prune`. Finished branches must not pile up.
+6. **Merge with a merge commit, then delete the branch** on GitHub and locally: `gh pr merge <n> --merge`, then `git push origin --delete <branch>` and `git fetch --prune`. **Don't use `--delete-branch`:** if the branch is checked out in a worktree, gh removes that worktree's files. The author deletes its local branch from its own worktree (`git switch --detach origin/main && git branch -D <branch>`). Finished branches must not pile up.
 7. **Avoid stacked PRs.** If a PR is based on another branch, change its base to `main` (`gh pr edit <n> --base main`) **before** that branch is merged and deleted. Otherwise GitHub closes it.

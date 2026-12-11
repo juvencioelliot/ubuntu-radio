@@ -28,7 +28,7 @@ Routes use the same French slugs in both languages: `/fr/programme` and `/en/pro
 - [ ] Add a royalty-free demo audio file at `public/audio/demo-stream.mp3` (CC0, e.g. from Free Music Archive / Pixabay Music). **Check its licence.**
 - [x] Final pass: both languages, mobile at 375px, no console errors (PR #11 fixed the player's error message on phones).
 - [x] Deploy to Vercel: https://ubuntu-radio.vercel.app, redeployed on every merge to `main`.
-- [ ] Rehearse the demo. Open `/fr/dedicaces/animateur` on a second screen to show requests arriving live.
+- [ ] Rehearse the demo. Open `/fr/participer/animateur` on a second screen to show requests arriving live.
 
 # After the demo
 
@@ -44,18 +44,20 @@ The board is a low-resolution sketch: build everything through tokens and `compo
 
 **Order.** R1 and C1 start now, in parallel. Everything else waits for R1 to be merged (it sets the tokens, fonts and shared parts). After that, Claude and Codex work in parallel on their own files.
 
+**No broken links.** Every merge deploys, so a link goes live only with or after its page: the nav gets "Replays" in the PR that merges after C4, not before.
+
 ### Claude
 - [ ] **R1 Foundations:** new tokens and fonts in `globals.css` and the layout, light only; `components/ui/*` (`Button`, `Tag`, `SectionHeading`, `ShowCover`, `EpisodeNumber`, `Rule`); placeholder emblem in `Logo.tsx`. Contract: `Show.cover` (colour and family label) in `types.ts`, and an `Episode` type with demo data in `src/data/episodes.ts` (royalty-free audio only).
-- [ ] **R2 Site shell:** top bar (CPPANB, Moncton time, FR/EN, no SOCAN badge yet), header with the 5 views and mobile menu, black footer, restyled player. *After R1.*
-- [ ] **R3 Home "En direct":** hero with on-air card and waveform, "Aujourd'hui" list, latest episodes, "Participer" teaser. *After R2.*
+- [ ] **R2 Site shell:** top bar (CPPANB, Moncton time, FR/EN, no SOCAN badge yet), header and mobile menu with the views that exist (En direct, Grille, Émissions, Participer; Replays is added once C4 is merged), black footer, restyled player. *After R1.*
+- [ ] **R3 Home "En direct":** hero with on-air card and waveform, "Aujourd'hui" list, latest episodes, and the "Participer à la radio" section as on the board: the real dedication form and the sponsorship block, reusing C5's components (not a copy). Until C5 is merged, that section is two links to `/participer#dedicace` and `/participer#commandite`. *After R2.*
 - [ ] **R4 Player replay mode:** Direct / Replay switch, play an episode, "back to live". *After R1 and C4.*
 
 ### Codex
-- [x] **C1 Route moves:** (Codex) `/programme` → `/grille`, `/dedicaces` → `/participer` (host view: `/participer/animateur`), with permanent redirects in `next.config.ts`; update links in your own files. Claude updates the nav in R2. *Can start now.*
+- [x] **C1 Route moves:** (Codex, #15) `/programme` → `/grille`, `/dedicaces` → `/participer` (host view: `/participer/animateur`), with permanent redirects in `next.config.ts`; update links in your own files. Claude updates the nav in R2. *Can start now.*
 - [ ] **C2 Grille** restyle. *After R1.*
 - [ ] **C3 Émissions & fiches** restyle with `ShowCover`. *After R1.*
 - [ ] **C4 Replays & balados** `/replays`: episode list from `src/data/episodes.ts`, "Écouter" hands the episode to the player (contract agreed in R1). *After R1.*
-- [ ] **C5 Participer:** dedication form restyle plus a new "Proposer une commandite" form, saved to Redis through its own store module like requests. *After R1.*
+- [ ] **C5 Participer:** dedication form restyle plus a new "Proposer une commandite" form, saved to Redis through its own store module like requests. Sections get the ids `dedicace` and `commandite`, and both forms are components the home page can reuse. *After R1.*
 
 ### Together
 - [ ] **QA pass:** 375 px and 1200 px against the board, FR/EN, the board's contrast table (WCAG AA), keyboard use of the player. Each agent reviews the other's PRs as usual.
@@ -76,7 +78,7 @@ Roughly in the order they unblock things:
 ## Claude / Codex can build
 
 ### Stage 1: no outside accounts needed
-- [ ] **Protect the host view:** a simple login for `/[lang]/dedicaces/animateur` (e.g. one shared password from an env var). The page is public right now.
+- [ ] **Protect the host view:** a simple login for `/[lang]/participer/animateur` (e.g. one shared password from an env var). The page is public right now. Check that old `/dedicaces/animateur` bookmarks land on the same protected page, in both languages.
 - [ ] **Rate-limit requests:** limit how often one visitor can submit (`@upstash/ratelimit`, same Redis). Turnstile comes in stage 2.
 - [ ] **About page** `/[lang]/a-propos`: mission, the Ubuntu meaning, the team (text from `PLAN.md` and the roadmap docx).
 - [ ] **Contact page** `/[lang]/contact`: a form saving to Redis like requests (email delivery once the domain exists).
