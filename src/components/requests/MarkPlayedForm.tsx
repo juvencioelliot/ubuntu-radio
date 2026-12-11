@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useEffect } from "react";
-import { playRequest } from "@/app/[lang]/dedicaces/actions";
+import { playRequest } from "@/app/[lang]/participer/actions";
 import type { Dictionary } from "@/lib/i18n";
 import type { DedicationRequest } from "@/lib/types";
 
